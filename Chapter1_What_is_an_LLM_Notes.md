@@ -219,22 +219,10 @@ Mobile App
 
 ---
 
-##  19 — One-Line Summary (Memorize This)
+##  19 — One-Line Summary 
 > **An LLM is a powerful next-token prediction engine that generates text based on the prompt it receives. It cannot access external data unless your application provides it.**
 
 ---
 
-##  20 — What's Next
-Next concept to learn: **Embeddings**
-- How does GPT understand *meaning* (e.g., "Laravel", "gym", "workout") instead of just treating tokens as arbitrary numbers?
-- This leads directly into **RAG** and **vector databases**.
 
-**Suggested chapter order:**
-1. ✅ What is an LLM?
-2. Tokens, Embeddings & Transformers
-3. Prompt Engineering
-4. RAG (Retrieval-Augmented Generation)
-5. Vector Databases (FAISS, Chroma, Azure AI Search)
-6. AI Agents & Tool Calling
-7. Building AI Applications (Backend Integration)
-8. Production Architecture (Azure OpenAI, AI Search, LangGraph, DB, Redis)
+
