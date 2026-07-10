@@ -148,6 +148,8 @@ Recommend safe workouts.
 
 - For enterprise/business software → **use low temperature**
 
+> **Temperature is a decoding parameter that controls how randomly an LLM selects the next token. Lower values make outputs more deterministic and consistent, while higher values make outputs more diverse and creative.**
+
 ---
 
 ##  15 — Why GPT "Feels" Intelligent
@@ -206,12 +208,14 @@ Mobile App
 ---
 
 ##  18 — Key Points to Remember
+```
 ✅ LLM = Next Token Predictor
 ✅ It reads **tokens**, not raw words
 ✅ It doesn't know your database unless you send the data (→ leads to RAG)
 ✅ It has a **context window** (temporary memory only)
 ✅ **System prompts** control its behavior
 ✅ It can **hallucinate** — it predicts likely text, doesn't verify facts
+```
 
 ---
 
