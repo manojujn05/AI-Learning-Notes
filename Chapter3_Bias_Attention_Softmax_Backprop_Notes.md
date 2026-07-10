@@ -1,9 +1,9 @@
 # Chapter 3 — Bias, Attention (Q/K/V), Softmax & Backpropagation
-### Worked Examples, Simplified Notes
+
 
 ---
 
-## Slide 1 — Where We Are in the Pipeline
+##  1 — Where We Are in the Pipeline
 ```
 Text → Token IDs → Embedding Matrix (static vectors) →
 Attention (Q, K, V) → Neuron layers (weights + bias + activation) →
@@ -13,7 +13,7 @@ This chapter zooms into 4 pieces: **Bias, Attention (Q/K/V), Softmax, Backpropag
 
 ---
 
-## Slide 2 — Bias (The Simple One)
+##  2 — Bias (The Simple One)
 A neuron does:
 ```
 output = (input × weight) + bias
@@ -30,7 +30,7 @@ With bias(2): sum = (0 × 5) + 2 = 2  ← can still "fire"
 
 ---
 
-## Slide 3 — Attention (Q/K/V) — Setup
+##  3 — Attention (Q/K/V) — Setup
 Self-Attention lets words dynamically adjust each other's meaning, based on context — unlike normal neurons, which treat every word the same way every time.
 
 Each token's vector is copied and multiplied by 3 separate weight matrices:
@@ -48,7 +48,7 @@ Token vector ──→ × W_q ──→ Query
 
 ---
 
-## Slide 4 — Attention Example: "AI reads"
+##  4 — Attention Example: "AI reads"
 Toy embeddings (2 numbers instead of real thousands, just to do it by hand):
 ```
 "AI"    → [1, 0]
@@ -69,7 +69,7 @@ Score(AI, reads) = (1×0)+(0×1) = 0
 
 ---
 
-## Slide 5 — Softmax: Turning Scores into Percentages
+##  5 — Softmax: Turning Scores into Percentages
 Softmax's job: convert raw scores into percentages that sum to 100%, keeping the biggest score dominant.
 
 ```
@@ -87,7 +87,7 @@ Bigger numbers get pushed higher, smaller ones squashed down — but nothing hit
 
 ---
 
-## Slide 6 — Mixing the Values (Finishing the Attention Step)
+##  6 — Mixing the Values (Finishing the Attention Step)
 Multiply each word's Value by its attention percentage, then add them up:
 ```
 New "AI" vector = 0.73 × V_AI + 0.27 × V_reads
@@ -101,7 +101,7 @@ This is the new, **context-aware** version of "AI" — no longer just its own is
 
 ---
 
-## Slide 7 — Backpropagation: The Idea (Not Full Calculus)
+##  7 — Backpropagation: The Idea (Not Full Calculus)
 Backprop only happens during **training** — never while the model is answering you.
 
 **Step 1 — Make a wrong guess**
@@ -125,7 +125,7 @@ For every single weight, this calculates a **gradient**: *"if I nudge this weigh
 
 ---
 
-## Slide 8 — Gradient Descent: Actually Updating the Weights
+##  8 — Gradient Descent: Actually Updating the Weights
 ```
 new_weight = old_weight − (learning_rate × gradient)
 ```
@@ -142,7 +142,7 @@ Over enough repetitions, weights settle so "The sky is ___" reliably predicts "b
 
 ---
 
-## Slide 9 — Quick Reference Table
+##  9 — Quick Reference Table
 | Concept | One-line meaning | When it happens |
 |---|---|---|
 | Bias | A nudge added to a neuron's output so it's not stuck at zero | Every neuron, every time |
@@ -155,5 +155,5 @@ Over enough repetitions, weights settle so "The sky is ___" reliably predicts "b
 
 ---
 
-## Slide 10 — One Sentence to Remember
+##  10 — One Sentence to Remember
 > **Attention figures out, per word, how much to "borrow" from every other word (via Query/Key scoring + Softmax), then blends in that borrowed meaning (via Value) — while backpropagation and gradient descent are the offline process that taught all those weights to produce useful scores in the first place.**

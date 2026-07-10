@@ -1,9 +1,9 @@
 # Chapter 1 (Add-on) — Transformer, Training & Generation
-### Simplified Notes
+
 
 ---
 
-## Slide 1 — The Big Question
+##  1 — The Big Question
 Are these all part of the Transformer?
 - Neural networks, weights, backpropagation, gradient descent, probability calculation, token choice
 
@@ -14,7 +14,7 @@ Are these all part of the Transformer?
 
 ---
 
-## Slide 2 — Two Phases of an LLM's Life
+##  2 — Two Phases of an LLM's Life
 ```
 TRAINING PHASE → learns weights using data → Trained Transformer
                                                     ↓
@@ -25,7 +25,7 @@ GENERATION PHASE → uses those fixed weights → Answers questions
 
 ---
 
-## Slide 3 — Where Transformer Fits in the AI Family Tree
+##  3 — Where Transformer Fits in the AI Family Tree
 ```
 Artificial Intelligence
    → Machine Learning
@@ -38,7 +38,7 @@ Artificial Intelligence
 
 ---
 
-## Slide 4 — Weights (Learned Parameters)
+##  4 — Weights (Learned Parameters)
 - **Yes, part of the Transformer**
 - Billions of numbers stored inside the model after training
 - Example: `parameter_1 = 0.238`, `parameter_2 = -1.772` ... (billions of these)
@@ -46,7 +46,7 @@ Artificial Intelligence
 
 ---
 
-## Slide 5 — Backpropagation & Gradient Descent
+##  5 — Backpropagation & Gradient Descent
 - **NOT part of the Transformer itself**
 - They are the **teaching method** used only during training
 
@@ -64,7 +64,7 @@ repeat billions of times
 
 ---
 
-## Slide 6 — Probability Calculation (Which token comes next)
+##  6 — Probability Calculation (Which token comes next)
 - **Yes, part of the Transformer** — happens at generation time
 - Last step of the Transformer produces a probability score for every possible next token
 
@@ -77,7 +77,7 @@ Output scores: Paris 92%, London 3%, Berlin 2%, Tokyo 1%
 
 ---
 
-## Slide 7 — Choosing the Token (Decoding)
+##  7 — Choosing the Token (Decoding)
 - **Mostly NOT part of the Transformer** — this is a separate step called **decoding**
 - The Transformer only gives probabilities; a separate decoding algorithm picks the actual word
 
@@ -90,7 +90,7 @@ Output scores: Paris 92%, London 3%, Berlin 2%, Tokyo 1%
 
 ---
 
-## Slide 8 — Full Picture (Training → Generation)
+##  8 — Full Picture (Training → Generation)
 ```
 TRAINING:
 Text data → Tokenizer → Transformer (random weights) →
@@ -105,7 +105,7 @@ output → repeat until done
 
 ---
 
-## Slide 9 — Quick Reference Table
+##  9 — Quick Reference Table
 | Component | Belongs to | Purpose |
 |---|---|---|
 | Neural network structure | Transformer | The math/structure itself |
@@ -119,7 +119,7 @@ output → repeat until done
 
 ---
 
-## Slide 10 — The One Thing to Never Forget
+##  10 — The One Thing to Never Forget
 > **The Transformer does NOT learn while it's answering you.**
 
 When you chat with GPT/Claude:

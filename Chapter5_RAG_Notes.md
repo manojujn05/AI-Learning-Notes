@@ -1,9 +1,8 @@
 # Chapter 5 — RAG (Retrieval-Augmented Generation)
-### Simplified Notes
 
 ---
 
-## Slide 1 — The Problem RAG Solves
+##  1 — The Problem RAG Solves
 Recall from Chapter 1: **an LLM cannot read your database.**
 ```
 GymFlow has 500,000 members
@@ -16,7 +15,7 @@ Also recall from Chapter 4: LLMs answer by generating the **statistically likely
 
 ---
 
-## Slide 2 — The Core Idea, One Sentence
+##  2 — The Core Idea, One Sentence
 > **RAG = Look up relevant real information first, then hand it to the LLM as context, so it generates an answer grounded in actual data instead of guessing from memory.**
 
 ```
@@ -26,7 +25,7 @@ RAG way:  Question → Search real data → Give LLM the real data + question �
 
 ---
 
-## Slide 3 — Why This Matters for Your RFQ Project
+##  3 — Why This Matters for Your RFQ Project
 This is exactly the mechanism behind:
 - **"94% match to Quote Q-88342"** — the system isn't asking the LLM to remember old quotes, it's *retrieving* the actual matching quote and handing it over
 - **Semantic Knowledge Workspace** — searching drawings/SOPs/historical RFQs by meaning, not exact keywords
@@ -36,7 +35,7 @@ Without RAG, the AI would just be "making up" plausible-sounding quotes — with
 
 ---
 
-## Slide 4 — The RAG Pipeline, Big Picture
+##  4 — The RAG Pipeline, Big Picture
 ```
 1. Prepare your documents (chunking)
 2. Convert each chunk into an embedding (Chapter 2 concept)
@@ -49,7 +48,7 @@ Without RAG, the AI would just be "making up" plausible-sounding quotes — with
 
 ---
 
-## Slide 5 — Step 1: Chunking (Preparing Documents)
+##  5 — Step 1: Chunking (Preparing Documents)
 - Documents are too long to search as one giant block — split into smaller pieces (e.g. paragraphs, or ~200–500 words each)
 - Example: a 50-page historical quotation document → split into ~100 small chunks
 
@@ -60,7 +59,7 @@ Chunk 12: "Quote Q-88342 — Material: AI-6061-T6, Margin: 28%,
 
 ---
 
-## Slide 6 — Step 2 & 3: Embed Each Chunk, Store in a Vector Database
+##  6 — Step 2 & 3: Embed Each Chunk, Store in a Vector Database
 - Each chunk gets converted into an embedding (a list of numbers capturing its meaning — same concept as Chapter 2, just applied to a whole paragraph instead of one word)
 - All these embeddings get stored in a **vector database** (e.g. Azure AI Search, Chroma, FAISS)
 
@@ -73,7 +72,7 @@ Think of the vector database as a giant map where similar-meaning chunks sit clo
 
 ---
 
-## Slide 7 — Step 4 & 5: Search at Question Time
+##  7 — Step 4 & 5: Search at Question Time
 When a new RFQ arrives:
 ```
 New RFQ text: "Aluminum bracket, tight tolerance, similar to past aerospace job"
@@ -90,7 +89,7 @@ This is pure math — comparing how close two vectors are in "meaning space" (Ch
 
 ---
 
-## Slide 8 — Step 6: Augmenting the Prompt
+##  8 — Step 6: Augmenting the Prompt
 The retrieved chunk(s) get inserted directly into the prompt sent to the LLM:
 ```
 System: You are a quoting assistant. Use ONLY the reference data below.
@@ -106,7 +105,7 @@ This is the "Augmented" part of Retrieval-**Augmented**-Generation — real data
 
 ---
 
-## Slide 9 — Step 7: Generation (Now Grounded)
+##  9 — Step 7: Generation (Now Grounded)
 - The LLM now generates its answer, but it's predicting the next token **based on real retrieved data sitting right in its context window** (Chapter 1 concept), not just training memory
 - Example output:
 ```
@@ -118,7 +117,7 @@ This is the "Augmented" part of Retrieval-**Augmented**-Generation — real data
 
 ---
 
-## Slide 10 — Full RAG Flow, Compressed
+##  10 — Full RAG Flow, Compressed
 ```
 New RFQ
    ↓
@@ -137,7 +136,7 @@ Human reviews before final approval (Human-in-the-Loop)
 
 ---
 
-## Slide 11 — RAG vs. No RAG — Quick Comparison
+##  11 — RAG vs. No RAG — Quick Comparison
 | Without RAG | With RAG |
 |---|---|
 | LLM answers from training memory only | LLM answers using real, retrieved documents |
@@ -147,7 +146,7 @@ Human reviews before final approval (Human-in-the-Loop)
 
 ---
 
-## Slide 12 — Key Terms Recap
+##  12 — Key Terms Recap
 | Term | Meaning |
 |---|---|
 | Chunking | Splitting documents into smaller searchable pieces |
@@ -159,10 +158,10 @@ Human reviews before final approval (Human-in-the-Loop)
 
 ---
 
-## Slide 13 — One Sentence to Remember
+##  13 — One Sentence to Remember
 > **RAG doesn't make the LLM smarter — it makes the LLM's answer grounded, by retrieving real matching data first and handing it over as context before the model generates anything.**
 
 ---
 
-## Slide 14 — What's Next
+##  14 — What's Next
 Next chapter: **Vector Databases** (FAISS, Chroma, Azure AI Search) — how these systems actually store and search embeddings efficiently at scale, since a real RFQ repository could have hundreds of thousands of chunks to search through in milliseconds.

@@ -1,9 +1,8 @@
 # Chapter 1 — What is an LLM?
-### Structured Notes (Slide Format)
 
 ---
 
-## Slide 1 — The Core Idea
+##  1 — The Core Idea
 - LLM = **Large Language Model**
 - Think of it as a **next-token prediction engine**
 - It does **not** think like a human
@@ -15,7 +14,7 @@
 
 ---
 
-## Slide 2 — GPT ≠ Search Engine
+##  2 — GPT ≠ Search Engine
 **Google:**
 ```
 Question → Search Internet → Find Pages → Return Results
@@ -29,7 +28,7 @@ Question → Predict next likely text → Generate Answer
 
 ---
 
-## Slide 3 — Analogy: Phone Autocomplete
+##  3 — Analogy: Phone Autocomplete
 - You type: `How are`
 - Phone suggests: `you`
 - Why? Millions of people typed that before — phone predicts the next word
@@ -37,7 +36,7 @@ Question → Predict next likely text → Generate Answer
 
 ---
 
-## Slide 4 — Quick Examples
+##  4 — Quick Examples
 | Input | Predicted Output |
 |---|---|
 | The capital of France is | Paris |
@@ -48,14 +47,14 @@ Question → Predict next likely text → Generate Answer
 
 ---
 
-## Slide 5 — What is a Token?
+##  5 — What is a Token?
 - A token = a small piece of text (not always a full word)
 - Example: `Create a workout plan` → `Create` / `a` / `workout` / `plan`
 - Punctuation counts too: `Hello!` → `Hello` / `!`
 
 ---
 
-## Slide 6 — Why Tokens, Not Words?
+##  6 — Why Tokens, Not Words?
 - Computers only understand **numbers**, not words
 - Every token gets converted to a number
 
@@ -69,7 +68,7 @@ Plan    → 139
 
 ---
 
-## Slide 7 — How GPT Was Trained
+##  7 — How GPT Was Trained
 - Trained on billions of documents: books, Wikipedia, code docs, news, research papers
 - During training: a word was hidden → GPT guessed it → corrected if wrong
 - Repeated **billions of times**
@@ -77,7 +76,7 @@ Plan    → 139
 
 ---
 
-## Slide 8 — Does GPT Memorize Facts?
+##  8 — Does GPT Memorize Facts?
 - **No.** It's not a database.
 - It doesn't store: `France → Paris`
 - It learns **relationships**: *"countries usually have capitals, capital questions get city answers"*
@@ -85,7 +84,7 @@ Plan    → 139
 
 ---
 
-## Slide 9 — Why Does GPT Make Mistakes? (Hallucination)
+##  9 — Why Does GPT Make Mistakes? (Hallucination)
 - GPT's job = predict likely text, **not verify truth**
 - If it doesn't know something, it may still confidently generate an answer
 - This is called **hallucination**
@@ -93,7 +92,7 @@ Plan    → 139
 
 ---
 
-## Slide 10 — Can GPT Read My Database?
+##  10 — Can GPT Read My Database?
 - **No**, never automatically
 - GPT has no access to: PostgreSQL, MySQL, MongoDB, files, APIs
 - Example: your app has 500,000 members → ask GPT "show member #45012" → it has no idea
@@ -101,7 +100,7 @@ Plan    → 139
 
 ---
 
-## Slide 11 — How Your App Actually Uses GPT
+##  11 — How Your App Actually Uses GPT
 ```
 Mobile App
    ↓
@@ -119,7 +118,7 @@ Mobile App
 
 ---
 
-## Slide 12 — Context Window (Working Memory)
+##  12 — Context Window (Working Memory)
 - Imagine GPT has a **whiteboard**
 - Whiteboard contains: system prompt + past conversation + user's message + any extra documents
 - When the whiteboard is full → oldest info gets erased
@@ -127,7 +126,7 @@ Mobile App
 
 ---
 
-## Slide 13 — System Prompt
+##  13 — System Prompt
 - Hidden instructions your app sends **before** the user's message
 - Example:
 ```
@@ -141,7 +140,7 @@ Recommend safe workouts.
 
 ---
 
-## Slide 14 — Temperature (Creativity Dial)
+##  14 — Temperature (Creativity Dial)
 | Setting | Behavior | Best For |
 |---|---|---|
 | Low (0.1–0.3) | Consistent, accurate | Business apps, ERPs, quotations, CRMs |
@@ -151,7 +150,7 @@ Recommend safe workouts.
 
 ---
 
-## Slide 15 — Why GPT "Feels" Intelligent
+##  15 — Why GPT "Feels" Intelligent
 ```
 Read input
    ↓
@@ -169,7 +168,7 @@ Repeat thousands of times, very fast
 
 ---
 
-## Slide 16 — The Full Prediction Process (Step by Step)
+##  16 — The Full Prediction Process (Step by Step)
 1. Read the input
 2. Convert text into tokens (numbers)
 3. Understand context of all previous tokens
@@ -185,7 +184,7 @@ Laravel is written in → PHP (95% probability) → "." (90%) → done
 
 ---
 
-## Slide 17 — Full End-to-End App Flow
+##  17 — Full End-to-End App Flow
 ```
 Mobile App
    ↓
@@ -206,7 +205,7 @@ Mobile App
 
 ---
 
-## Slide 18 — Key Points to Remember
+##  18 — Key Points to Remember
 ✅ LLM = Next Token Predictor
 ✅ It reads **tokens**, not raw words
 ✅ It doesn't know your database unless you send the data (→ leads to RAG)
@@ -216,12 +215,12 @@ Mobile App
 
 ---
 
-## Slide 19 — One-Line Summary (Memorize This)
+##  19 — One-Line Summary (Memorize This)
 > **An LLM is a powerful next-token prediction engine that generates text based on the prompt it receives. It cannot access external data unless your application provides it.**
 
 ---
 
-## Slide 20 — What's Next
+##  20 — What's Next
 Next concept to learn: **Embeddings**
 - How does GPT understand *meaning* (e.g., "Laravel", "gym", "workout") instead of just treating tokens as arbitrary numbers?
 - This leads directly into **RAG** and **vector databases**.

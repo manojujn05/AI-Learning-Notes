@@ -1,9 +1,8 @@
 # Chapter 2 — The Mechanics: Tokens → Embeddings → Neurons → Attention
-### Simplified Notes
 
 ---
 
-## Slide 1 — The Big Picture
+##  1 — The Big Picture
 Text has to become math before an LLM can do anything with it. The journey is:
 ```
 Text → Tokens (numbers) → Embeddings (meaning vectors) →
@@ -14,7 +13,7 @@ Each step below is one stage in that pipeline.
 
 ---
 
-## Slide 2 — Step 1: Tokenization
+##  2 — Step 1: Tokenization
 - The model has a fixed dictionary (**vocabulary**) — usually 32,000–100,000 entries
 - Text gets sliced into pieces and matched to that dictionary
 
@@ -27,7 +26,7 @@ Each step below is one stage in that pipeline.
 
 ---
 
-## Slide 3 — Step 2: Static Embeddings (Giving Numbers Meaning)
+##  3 — Step 2: Static Embeddings (Giving Numbers Meaning)
 - A raw ID like `14203` means nothing to the math — it needs to become a **vector** (list of decimals)
 - The model has a giant grid called the **Embedding Weight Matrix**:
   - Rows = every word in the vocabulary (e.g. 50,000)
@@ -42,7 +41,7 @@ pull out: [0.15, 0.93, -0.22, ... 0.54]  ← this is "Deep"'s vector
 
 ---
 
-## Slide 4 — Step 3: Inside a Neuron (The Basic Building Block)
+##  4 — Step 3: Inside a Neuron (The Basic Building Block)
 A neuron does 3 simple things to its inputs:
 ```
 1. Multiply each input by its own weight
@@ -61,7 +60,7 @@ sum = (x1 × w1) + (x2 × w2) + (x3 × w3) + bias
 
 ---
 
-## Slide 5 — Step 4: Self-Attention (Where Context Comes In)
+##  5 — Step 4: Self-Attention (Where Context Comes In)
 - Normal neurons treat every word the same way, every time
 - **Self-Attention** is the special Transformer trick that lets words dynamically affect each other based on context
 
@@ -80,7 +79,7 @@ Token vector ──→ × W_q ──→ Query
 
 ---
 
-## Slide 6 — How Attention Actually Works (Step by Step)
+##  6 — How Attention Actually Works (Step by Step)
 1. Multiply "Deep"'s **Query** by "learning"'s **Key** → get a raw score
 2. Do this for every word-pair in the sentence
 3. Run all scores through **Softmax** → converts them into clean percentages
@@ -97,7 +96,7 @@ Same starting word, different final vector — because attention adjusted it bas
 
 ---
 
-## Slide 7 — Full Pipeline, Numbers Only
+##  7 — Full Pipeline, Numbers Only
 ```
 Text: "AI reads"
    ↓
@@ -116,7 +115,7 @@ Probabilities for the next token
 
 ---
 
-## Slide 8 — Key Distinctions to Remember
+##  8 — Key Distinctions to Remember
 | Concept | What it is | When it happens |
 |---|---|---|
 | Tokenization | Splitting text into known chunks | Before any math |
@@ -127,12 +126,12 @@ Probabilities for the next token
 
 ---
 
-## Slide 9 — One Sentence to Remember
+##  9 — One Sentence to Remember
 > **Embeddings give each word a starting "meaning" as numbers; attention then rewrites those numbers based on the surrounding words, so the same word can mean different things depending on context — all before a single neuron even does its multiply-add-filter job.**
 
 ---
 
-## Slide 10 — Optional Next Topics (from source material)
+##  10 — Optional Next Topics (from source material)
 If you want to go deeper later, these are natural follow-ups:
 - **Backpropagation math** — exactly how weights get corrected after a wrong guess
 - **Multi-Head Attention** — running the Q/K/V attention process several times in parallel, each "head" catching a different kind of relationship
