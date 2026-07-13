@@ -17,13 +17,13 @@ This chapter is about the extra layer of engineering needed to make all previous
 ```
 React Frontend
       ↓
-.NET 8 Backend API (Chapter 8)
+ Backend API (Chapter 8)
       ↓
    ┌─────────────┬──────────────┬─────────────┬─────────────┐
    ↓             ↓              ↓             ↓             ↓
-Azure OpenAI  Azure AI Search  LangGraph   Azure SQL      Redis
-(Chapters     (Chapter 6,      (Chapter 7,  Database      (caching,
- 1-4)         RAG retrieval)    orchestrator) (storage)    speed layer)
+OpenAI         AI Search      LangGraph      SQL          Redis
+(Chapters     (Chapter 6,     (Chapter 7,    Database      (caching,
+ 1-4)         RAG retrieval)  orchestrator)  (storage)    speed layer)
 ```
 Each piece below solves a specific production problem.
 
@@ -46,7 +46,7 @@ Generate embedding fresh, store it in Redis for next time
 ---
 
 ##  4 — Problem 2: Too Many Requests at Once (Rate Limits)
-Azure OpenAI (like all LLM providers) has request-per-minute and token-per-minute limits.
+OpenAI (like all LLM providers) has request-per-minute and token-per-minute limits.
 ```
 100 estimators submit RFQs at 9am Monday morning
    ↓
@@ -86,11 +86,11 @@ Recall the RFQ data model from your proposal (Section 16):
 Users → RFQs → Document_Versions → Extracted_Fields → Risk_Register → Audit_Logs
 ```
 ```
-Azure SQL Database stores:
+ SQL Database stores:
   - Structured records (RFQ status, extracted fields, risk scores)
   - Relationships between them (foreign keys)
 
-Azure Blob Storage stores:
+ Blob Storage stores:
   - The actual files (PDFs, CAD drawings, historical quote documents)
 ```
 - SQL = for anything you need to query, filter, join, or report on
@@ -132,15 +132,15 @@ LangGraph resumes from the last completed step, not from zero
 ##  9 — Problem 7: Keeping Everything Secure
 **Solution: Zero-trust networking + centralized identity (from your proposal's Section 6)**
 ```
-Azure Application Gateway (WAF) — blocks malicious traffic at the edge
+Application Gateway (WAF) — blocks malicious traffic at the edge
       ↓
-Private VNet — Azure OpenAI, AI Search, SQL, Redis are NOT publicly
+Private VNet —  OpenAI, AI Search, SQL, Redis are NOT publicly
                 accessible; only reachable from inside your Azure network
       ↓
 Microsoft Entra ID — every user request is authenticated + authorized
                      (RBAC: Admin / Reviewer / View-Only)
       ↓
-Azure Key Vault — API keys and secrets never live in code; fetched
+Key Vault — API keys and secrets never live in code; fetched
                   securely at runtime
 ```
 - Nothing here is optional in an enterprise system handling confidential quotes/pricing/engineering data
@@ -169,7 +169,7 @@ Team investigates and fixes before it becomes a bigger problem
 ```
 1. User submits RFQ via React frontend
 2. Request hits Azure Application Gateway (WAF check)
-3. .NET Backend authenticates user via Entra ID (RBAC)
+3. Backend authenticates user via Entra ID (RBAC)
 4. Backend checks Redis cache (has this exact document been processed?)
 5. If not cached: LangGraph pipeline starts
       a. Ingestion Agent extracts fields

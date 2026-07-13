@@ -32,7 +32,7 @@ React App → Your Backend API → OpenAI/Azure OpenAI API
 ```
 Mobile/Web App (React)
       ↓
-Backend API (.NET 8 / NestJS)
+Backend API 
       ↓
 Build the full prompt:
    - System instructions
@@ -42,7 +42,7 @@ Build the full prompt:
       ↓
 Call Azure OpenAI Service
       ↓
-Azure OpenAI returns response (or a tool call request)
+OpenAI returns response (or a tool call request)
       ↓
 Backend processes response / runs any requested tool
       ↓
@@ -69,7 +69,7 @@ Key never appears in source code, logs, or frontend
 ##  5 — Step 2: Building the Prompt on the Backend
 Your backend is responsible for assembling everything the LLM needs to see:
 ```csharp
-// Simplified example (.NET-style pseudocode)
+// Simplified example (pseudocode)
 var systemPrompt = "You are an RFQ quoting assistant...";
 var retrievedContext = ragService.Search(userQuery);  // Chapter 5/6
 var conversationHistory = chatHistoryService.Get(userId);
@@ -126,7 +126,7 @@ Prompt instruction: "Respond ONLY with valid JSON matching this schema:
 ```
 ```json
 {
-  "customer": "Jonathan Wong",
+  "customer": "Victor",
   "material": "Aluminum 6061",
   "quantity": 500,
   "deadline": "2026-08-01"
@@ -187,10 +187,10 @@ Fallback strategy:
 ```
 React Frontend
       ↓
-.NET 8 Backend API
+  Backend API
       ├── Auth/RBAC check (Entra ID)
       ├── Build prompt (system + RAG context + history)
-      ├── Call Azure OpenAI
+      ├── Call OpenAI
       │      ├── If tool call → execute function → send result back to LLM
       │      └── If final answer → validate/parse structured output
       ├── Log request + tokens + result (Audit Logs)
@@ -207,4 +207,4 @@ React Frontend displays result → Human reviews/approves
 ---
 
 ##  14 — What's Next
-Next chapter: **Production Architecture** (Azure OpenAI, AI Search, LangGraph, PostgreSQL/Azure SQL, Redis) — how all these backend pieces scale, stay secure, and perform reliably under real enterprise load, tying together everything from Chapters 1–8.
+Next chapter: **Production Architecture** (OpenAI, AI Search, LangGraph, PostgreSQL/MySQL, Redis) — how all these backend pieces scale, stay secure, and perform reliably under real enterprise load, tying together everything from Chapters 1–8.
